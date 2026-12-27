@@ -4,6 +4,8 @@
 
 # JW PowerCache
 
+> 개발 검증은 현재 로컬 훅으로 강제합니다. 자동 push·PR Quality Actions는 제거했으며, 아래의 기존 CI 검증 수치는 이전 실행 기록입니다. 릴리스는 기존 태그를 입력하는 수동 실행만 허용합니다. [로컬 검증 설치](CONTRIBUTING.md)와 [수동 배포 절차](docs/releases/README.md)를 참고하십시오.
+
 문서와 사용자 안내는 한국어로 제공합니다. 코드·명령어·설정 키는 그대로 표기하며, [MIT 라이선스 한국어 안내](LICENSE.ko.md)와 [측정 원본 안내](docs/benchmark/evidence/README.md)를 별도로 제공합니다.
 
 **Gnuboard 7 공개 API를 더 빠르게 제공하는 응답 캐시 플러그인입니다.** 페이지, 쇼핑몰 카테고리, 공개 게시판 목록의 반복 조회를 캐시하고 콘텐츠 변경 시 세대를 회전해 이전 응답을 즉시 무효화합니다.

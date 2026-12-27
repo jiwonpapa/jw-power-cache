@@ -1,4 +1,5 @@
 /.phpunit.cache
+/.local/
 /.phpunit.result.cache
 /.idea
 /.vscode

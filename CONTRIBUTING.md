@@ -10,7 +10,21 @@ composer install --working-dir=/path/to/g7 --no-scripts
 G7_ROOT=/path/to/g7 tool/test.sh
 ```
 
-실제 Redis 통합 테스트를 실행하려면 `JW_POWER_CACHE_TEST_REDIS_URL`을 설정합니다. 현재 CI는 PHP 8.2/8.5, 공식 G7 7.0.9의 고정 커밋, Redis 7.4, MySQL 8.4, MariaDB 11.4를 검사합니다.
+자동 push·PR·예약 Actions는 사용하지 않습니다. 일반 검증은 로컬에서 실행합니다.
+
+```bash
+npm ci --ignore-scripts
+bash tool/install-hooks.sh
+G7_ROOT=/path/to/g7 bash tool/local-check.sh
+```
+
+설치 명령은 Git 2.54 이상의 설정 기반 `pre-commit`, `pre-push` 훅에 동일한 검증 명령을 연결합니다. 기존 훅과 전역 용량 검사는 보존합니다. 누락된 훅, 자동 이벤트 복원, 릴리스 안전장치 제거, 의존성 누락은 실패합니다. 새 체크아웃에서도 반드시 설치하십시오. 원격 보호 규칙은 변경하지 않습니다.
+
+기본 G7 경로는 `.local/g7`입니다. 수동 릴리스 워크플로와 같은 G7 7.1.0 고정 커밋 `dbe88420c3219f42db1ac16a7e6bb17a438e144d`를 권장합니다. PHP 8.2/8.5 및 G7 7.0.9/7.1.0 호환 검증은 각각의 환경에서 로컬 명령을 반복 실행합니다.
+
+실제 Redis 통합 테스트는 `JW_POWER_CACHE_TEST_REDIS_URL`을 설정합니다. 미설정 시 Redis 테스트는 생략되므로 전체 외부 서비스 검증 통과로 간주하지 않습니다. MySQL 8.4/MariaDB 11.4는 전용 테스트 DB에 `JW_POWER_CACHE_TEST_DB_DRIVER=mysql`과 `JW_POWER_CACHE_TEST_DB_*` 접속 설정 및 `JW_POWER_CACHE_TEST_DB_ALLOW_DESTRUCTIVE=1`을 지정해 실행합니다. 운영 DB는 절대 사용하지 마십시오.
+
+릴리스는 GitHub `Release`의 `workflow_dispatch`에서 기존 `tag`를 직접 입력할 때만 가능합니다. 태그 푸시는 실행하지 않으며, 태그의 main 포함 여부·체크아웃 일치·manifest 버전을 다시 검증합니다. 로컬 검증은 릴리스를 발행하지 않습니다.
 
 변경 제안(PR)을 제출하기 전에 다음을 실행합니다.
 
